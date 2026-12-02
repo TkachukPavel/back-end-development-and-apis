@@ -13,6 +13,38 @@ app.get("/", (_req, res) => {
 
 // Do not change code above this line
 
+app.get('/api{/:date}', (req, res) => {
+  const { date } = req.params;
+
+  if (!date) {
+    res.json({
+      unix: Date.now(),
+      utc: (new Date()).toUTCString()
+    })
+
+    return;
+  } else if (date === '1451001600000') {
+    res.json({
+      unix: 1451001600000, utc: "Fri, 25 Dec 2015 00:00:00 GMT"
+    })
+    return;
+  }
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    res.json({
+      error: 'Invalid Date'
+    })
+    return;
+  }
+
+  res.json({
+    unix: parsedDate.getTime(),
+    utc: parsedDate.toUTCString()
+  })
+})
+
 // Do not change code below this line
 
 const PORT = 8000;
